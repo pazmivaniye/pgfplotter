@@ -8,7 +8,7 @@ repos:
       - id: check-case-conflict
       - id: check-yaml
   - repo: https://github.com/pazmivaniye/pre-commit-hooks
-    rev: ac0c5b80890a4d8d2a537e6c8482f4bc1a6430af
+    rev: d72fc3ef4e5eda5f3d097ed770b212d8d3c03f68
     hooks:
       - id: check-chars
         exclude: ^axis.cpp$
