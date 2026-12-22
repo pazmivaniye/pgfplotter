@@ -34,7 +34,7 @@ jobs:
   #    - uses: actions/upload-artifact@v7
   #      with:
   #        name: windows-ucrt64-build
-  #        path: libpgfplotter.a
+  #        path: build/libpgfplotter.a
   #windows-clang64: # VERSION ISSUES W/ TEXLIVE, REPLACE W/ TLMGR LIKE ON MACOS
   #  runs-on: windows-latest
   #  defaults:
@@ -68,7 +68,7 @@ jobs:
   #    - uses: actions/upload-artifact@v7
   #      with:
   #        name: windows-clang64-build
-  #        path: libpgfplotter.a
+  #        path: build/libpgfplotter.a
   macos:
     runs-on: macos-latest
     steps:
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: macos-build
-          path: libpgfplotter.a
+          path: build/libpgfplotter.a
   linux:
     runs-on: ubuntu-latest
     steps:
@@ -102,4 +102,4 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: linux-build
-          path: libpgfplotter.a
+          path: build/libpgfplotter.a
