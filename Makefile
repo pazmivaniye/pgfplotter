@@ -44,10 +44,10 @@ ARFLAGS := -rcs
 
 SRC := $(wildcard *.cpp)
 ifeq ($(OSPRETTY), macOS)
-    ARMOBJ := $(SRC:.cpp=_arm64.o)
-    INTOBJ := $(SRC:.cpp=_x86_64.o)
+    ARMOBJ := $(SRC:%.cpp=build/%_arm64.o)
+    INTOBJ := $(SRC:%.cpp=build/%_x86_64.o)
 else
-    OBJ := $(SRC:.cpp=.o)
+    OBJ := $(SRC:%.cpp=build/%.o)
 endif
 
 print-% : ; @echo "$* = $($*)"
@@ -56,23 +56,23 @@ print-% : ; @echo "$* = $($*)"
 default: test
 
 ifeq ($(OSPRETTY), macOS)
-lib$(LIBNAME).a: lib$(LIBNAME)_arm64.a lib$(LIBNAME)_x86_64.a
+build/lib$(LIBNAME).a: build/lib$(LIBNAME)_arm64.a build/lib$(LIBNAME)_x86_64.a
 	lipo -create -output $@ $^
 
-lib$(LIBNAME)_arm64.a: $(ARMOBJ)
+build/lib$(LIBNAME)_arm64.a: $(ARMOBJ)
 	$(RM) $@
-	ar $(ARFLAGS) $@ $^
+	ar $(ARFLAGS) $@ $(ARMOBJ)
 
-lib$(LIBNAME)_x86_64.a: $(INTOBJ)
+build/lib$(LIBNAME)_x86_64.a: $(INTOBJ)
 	$(RM) $@
-	ar $(ARFLAGS) $@ $^
+	ar $(ARFLAGS) $@ $(INTOBJ)
 else
-lib$(LIBNAME).a: $(OBJ)
+build/lib$(LIBNAME).a: $(OBJ)
 	$(RM) $@
-	ar $(ARFLAGS) $@ $^
+	ar $(ARFLAGS) $@ $(OBJ)
 endif
 
-install: $(PROJNAME) lib$(LIBNAME).a
+install: $(PROJNAME) build/lib$(LIBNAME).a
 	@[ -d $(INCLPATH) ] || \
 	    { echo "mkdir -p $(INCLPATH)"; mkdir -p $(INCLPATH); }
 	@cmp -s $(PROJNAME) $(INCLPATH)/$(PROJNAME) && \
@@ -81,21 +81,27 @@ install: $(PROJNAME) lib$(LIBNAME).a
 	    cp $(PROJNAME) $(INCLPATH)/; }
 	@[ -d $(LIBPATH) ] || \
 	    { echo "mkdir -p $(LIBPATH)"; mkdir -p $(LIBPATH); }
-	@cmp -s lib$(LIBNAME).a $(LIBPATH)/lib$(LIBNAME).a && \
+	@cmp -s build/lib$(LIBNAME).a $(LIBPATH)/lib$(LIBNAME).a && \
 	    echo "Nothing to do for $(LIBPATH)/lib$(LIBNAME).a" || \
-	    { echo "cp lib$(LIBNAME).a $(LIBPATH)/"; \
-	    cp lib$(LIBNAME).a $(LIBPATH)/; }
+	    { echo "cp build/lib$(LIBNAME).a $(LIBPATH)/"; \
+	    cp build/lib$(LIBNAME).a $(LIBPATH)/; }
 
-test: lib$(LIBNAME).a
+test: build/lib$(LIBNAME).a
 	$(MAKE) -C test
 	test/test
 
-%_arm64.o: %.cpp
+build/%_arm64.o: %.cpp | build
 	$(CXX) -arch arm64 -c -o $@ $< $(CXXFLAGS)
 
-%_x86_64.o: %.cpp
+build/%_x86_64.o: %.cpp | build
 	$(CXX) -arch x86_64 -c -o $@ $< $(CXXFLAGS)
 
+build/%.o: %.cpp | build
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+build:
+	mkdir -p $@
+
 clean:
-	$(RM) *.o *.a
+	$(RM) -r build
 	$(MAKE) -C test clean

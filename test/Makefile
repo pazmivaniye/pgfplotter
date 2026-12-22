@@ -36,7 +36,7 @@ ifeq ($(CC), clang)
     CXXFLAGS += -Wno-string-plus-int
 endif
 CXXFLAGS += -I..
-LDLIBS := ../libpgfplotter.a
+LDLIBS := ../build/libpgfplotter.a
 
 SRC := $(wildcard *.cpp)
 ifeq ($(OSPRETTY), macOS)
@@ -53,24 +53,24 @@ ifeq ($(OSPRETTY), macOS)
 test: build/test_arm64 build/test_x86_64
 	lipo -create -output $@ $^
 
-build/test_arm64: build $(ARMOBJ)
+build/test_arm64: $(ARMOBJ)
 	$(CXX) -arch arm64 $(CXXFLAGS) -o $@ $(ARMOBJ) $(LDFLAGS) $(LDLIBS)
 
-build/test_x86_64: build $(INTOBJ)
+build/test_x86_64: $(INTOBJ)
 	$(CXX) -arch x86_64 $(CXXFLAGS) -o $@ $(INTOBJ) $(LDFLAGS) $(LDLIBS)
 else
 .PHONY: test
-test: build $(OBJ)
+test: $(OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJ) $(LDFLAGS) $(LDLIBS)
 endif
 
-build/%_arm64.o: %.cpp
+build/%_arm64.o: %.cpp | build
 	$(CXX) -arch arm64 $(CXXFLAGS) -c -o $@ $<
 
-build/%_x86_64.o: %.cpp
+build/%_x86_64.o: %.cpp | build
 	$(CXX) -arch x86_64 $(CXXFLAGS) -c -o $@ $<
 
-build/%.o: %.cpp
+build/%.o: %.cpp | build
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 build:
