@@ -139,28 +139,19 @@ static const std::string src4 = "\\end{groupplot}\n";
 static const std::string src5 = "\\end{tikzpicture}\n\\end{document}";
 
 static const std::string Makefile = 1 + R"===(
+ifneq ($(shell command -v lualatex > /dev/null 2>&1; echo $$?), 0)
+    $(error Command "lualatex" not found.)
+endif
+ifneq ($(shell command -v gs > /dev/null 2>&1; echo $$?), 0)
+    $(error Command "gs" not found.)
+endif
 print-% : ; @echo "$* = $($*)"
 plot.png: export TERM = dumb
-plot.png: plot.pdf
-	pdftoppm -png -r 300 plot.pdf > plot.png
-	$(RM) plot.pdf
-ifeq ($(OS), Windows_NT)
-plot.pdf: plot.ps
-	MSYS2_ARG_CONV_EXCL='*' ps2pdf14 -dPDFSETTINGS=/prepress plot.ps \
-	    plot.pdf
-	$(RM) plot.ps
-else
-plot.pdf: plot.ps
-	ps2pdf14 -dPDFSETTINGS=/prepress plot.ps plot.pdf
-	$(RM) plot.ps
-endif
-plot.ps: plot.tex $(wildcard *.data) $(wildcard *.surf)
-	lualatex -halt-on-error -shell-escape -interaction=batchmode plot
-	mv plot.pdf plot_unpressed.pdf
-	$(RM) plot.{aux,log} plot_contourtmp*.{dat,script,table}
-	pdf2ps plot_unpressed.pdf
-	mv plot_unpressed.ps plot.ps
-	$(RM) plot_unpressed.pdf
+plot.png: plot.tex
+	lualatex -halt-on-error -shell-escape -interaction=batchmode $(<:.tex=)
+	gs -q -dNOPAUSE -dBATCH -dSAFER -r900 -sDEVICE=png16m \
+	    -dDownScaleFactor=3 -sOutputFile=$@ $(<:.tex=.pdf)
+	$(RM) $(<:.tex=){.aux,.log,.pdf,_contourtmp*.{dat,script,table}}
 )===";
 
 static std::string convert_marker(char marker)
