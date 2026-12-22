@@ -67,7 +67,8 @@ static const std::string CommonPreamble = 1 + R"===(
 \DeclareSIUnit\mu{MU}
 \DeclareSIUnit\rev{rev}
 \DeclareSIUnit\tu{TU}
-\pgfplotsset{compat = 1.12}
+\pgfplotsset{compat = 1.12, legend image code/.code = {\draw[mark repeat = 2,
+    mark phase = 2] plot coordinates {(0cm, 0cm) (0.2cm, 0cm) (0.4cm, 0cm)};}}
 \usetikzlibrary{pgfplots.groupplots}
 \NewDocumentCommand\trans{}{\mathsf{T}}
 \NewDocumentCommand\args{m}{\mathopen{}\left(\textstyle#1\right)}
@@ -375,112 +376,112 @@ void pgfplotter::Axis::draw(const DrawStyle& style, const std::vector<double>&
     x, const std::vector<double>& y, const std::vector<double>& z, const std::
     vector<double>& w, const std::string& name)
 {
-    data.push_back({x, y, z, w});
-    markers.push_back(style.markStyle);
-    names.push_back(name);
-    colors.push_back(style.color);
-    lineStyles.push_back(style.lineStyle);
-    lineWidths.push_back(style.lineWidth);
-    opacities.push_back(style.opacity);
+    _data.push_back({x, y, z, w});
+    _markers.push_back(style.markStyle);
+    _names.push_back(name);
+    _colors.push_back(style.color);
+    _lineStyles.push_back(style.lineStyle);
+    _lineWidths.push_back(style.lineWidth);
+    _opacities.push_back(style.opacity);
 }
 
 void pgfplotter::Axis::surf(const std::vector<double>& x, const std::vector<
     double>& y, const std::vector<double>& z, const std::string& name)
 {
-    surfaceX.push_back(x);
-    surfaceY.push_back(y);
-    surfaceZ.push_back(z);
-    numContours.push_back(0);
-    names.push_back(name);
-    matrixSurf.push_back(false);
+    _surfaceX.push_back(x);
+    _surfaceY.push_back(y);
+    _surfaceZ.push_back(z);
+    _numContours.push_back(0);
+    _names.push_back(name);
+    _matrixSurf.push_back(false);
 }
 
 void pgfplotter::Axis::contour(const std::vector<double>& x, const std::vector<
     double>& y, const std::vector<double>& z, unsigned int contours, const std::
     string& name)
 {
-    surfaceX.push_back(x);
-    surfaceY.push_back(y);
-    surfaceZ.push_back(z);
-    numContours.push_back(contours);
-    names.push_back(name);
-    matrixSurf.push_back(false);
+    _surfaceX.push_back(x);
+    _surfaceY.push_back(y);
+    _surfaceZ.push_back(z);
+    _numContours.push_back(contours);
+    _names.push_back(name);
+    _matrixSurf.push_back(false);
 }
 
 void pgfplotter::Axis::matrix(const std::vector<double>& x, const std::vector<
     double>& y, const std::vector<double>& z, const std::string& name)
 {
-    surfaceX.push_back(x);
-    surfaceY.push_back(y);
-    surfaceZ.push_back(z);
-    numContours.push_back(0);
-    names.push_back(name);
-    matrixSurf.push_back(true);
+    _surfaceX.push_back(x);
+    _surfaceY.push_back(y);
+    _surfaceZ.push_back(z);
+    _numContours.push_back(0);
+    _names.push_back(name);
+    _matrixSurf.push_back(true);
 }
 
 void pgfplotter::Axis::fill(const std::array<int, 3>& color, const std::vector<
     double>& x, const std::vector<double>& y)
 {
-    fillX.push_back(x);
-    fillY.push_back(y);
-    fillColors.push_back(color);
+    _fillX.push_back(x);
+    _fillY.push_back(y);
+    _fillColors.push_back(color);
 }
 
 void pgfplotter::Axis::legend(unsigned int location)
 {
-    legendPos = location;
+    _legendPos = location;
 }
 
 void pgfplotter::Axis::squeeze()
 {
-    xSqueeze = true;
-    ySqueeze = true;
+    _xSqueeze = true;
+    _ySqueeze = true;
 }
 
 void pgfplotter::Axis::squeezeX()
 {
-    xSqueeze = true;
+    _xSqueeze = true;
 }
 
 void pgfplotter::Axis::squeezeY()
 {
-    ySqueeze = true;
+    _ySqueeze = true;
 }
 
 void pgfplotter::Axis::setXMin(double x)
 {
-    xMinSet = true;
-    xMin = x;
+    _xMinSet = true;
+    _xMin = x;
 }
 
 void pgfplotter::Axis::setXMax(double x)
 {
-    xMaxSet = true;
-    xMax = x;
+    _xMaxSet = true;
+    _xMax = x;
 }
 
 void pgfplotter::Axis::setYMin(double y)
 {
-    yMinSet = true;
-    yMin = y;
+    _yMinSet = true;
+    _yMin = y;
 }
 
 void pgfplotter::Axis::setYMax(double y)
 {
-    yMaxSet = true;
-    yMax = y;
+    _yMaxSet = true;
+    _yMax = y;
 }
 
 void pgfplotter::Axis::setZMin(double z)
 {
-    zMinSet = true;
-    zMin = z;
+    _zMinSet = true;
+    _zMin = z;
 }
 
 void pgfplotter::Axis::setZMax(double z)
 {
-    zMaxSet = true;
-    zMax = z;
+    _zMaxSet = true;
+    _zMax = z;
 }
 
 void pgfplotter::Axis::setWMin(double w)
@@ -495,24 +496,24 @@ void pgfplotter::Axis::setWMax(double w)
 
 void pgfplotter::Axis::axis_equal()
 {
-    axisEqual = true;
+    _axisEqual = true;
 }
 
 void pgfplotter::Axis::axis_equal_image()
 {
-    axisEqualImage = true;
+    _axisEqualImage = true;
 }
 
 void pgfplotter::Axis::resize(double width, double height)
 {
-    relWidth = width;
-    relHeight = height;
+    _relWidth = width;
+    _relHeight = height;
 }
 
 void pgfplotter::Axis::resize(double size)
 {
-    relWidth = size;
-    relHeight = size;
+    _relWidth = size;
+    _relHeight = size;
 }
 
 void pgfplotter::Axis::setXPrecision(int n)
@@ -521,7 +522,7 @@ void pgfplotter::Axis::setXPrecision(int n)
     {
         throw std::runtime_error("Precision cannot be negative.");
     }
-    xPrecision = n;
+    _xPrecision = n;
 }
 
 void pgfplotter::Axis::setYPrecision(int n)
@@ -530,7 +531,7 @@ void pgfplotter::Axis::setYPrecision(int n)
     {
         throw std::runtime_error("Precision cannot be negative.");
     }
-    yPrecision = n;
+    _yPrecision = n;
 }
 
 void pgfplotter::Axis::setZPrecision(int n)
@@ -539,7 +540,7 @@ void pgfplotter::Axis::setZPrecision(int n)
     {
         throw std::runtime_error("Precision cannot be negative.");
     }
-    zPrecision = n;
+    _zPrecision = n;
 }
 
 void pgfplotter::Axis::setWPrecision(int n)
@@ -549,22 +550,22 @@ void pgfplotter::Axis::setWPrecision(int n)
 
 void pgfplotter::Axis::setXFormat(unsigned int mode)
 {
-    xFormat = mode;
+    _xFormat = mode;
 }
 
 void pgfplotter::Axis::setYFormat(unsigned int mode)
 {
-    yFormat = mode;
+    _yFormat = mode;
 }
 
 void pgfplotter::Axis::setZFormat(unsigned int mode)
 {
-    zFormat = mode;
+    _zFormat = mode;
 }
 
 void pgfplotter::Axis::setWFormat(unsigned int mode)
 {
-    zFormat = mode; //TEMP - separate z & w
+    _zFormat = mode; //TEMP - separate z & w
 }
 
 void pgfplotter::Axis::setXLog(double base)
@@ -589,22 +590,22 @@ void pgfplotter::Axis::showColorbar()
 
 void pgfplotter::Axis::scale_x_spacing(double n)
 {
-    xSpacing = n;
+    _xSpacing = n;
 }
 
 void pgfplotter::Axis::scale_y_spacing(double n)
 {
-    ySpacing = n;
+    _ySpacing = n;
 }
 
 void pgfplotter::Axis::scale_z_spacing(double n)
 {
-    zSpacing = n;
+    _zSpacing = n;
 }
 
 void pgfplotter::Axis::x_offset(double n)
 {
-    xOffset = n;
+    _xOffset = n;
 }
 
 void pgfplotter::Axis::setView(double az, double el)
@@ -689,29 +690,29 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
             path + Suffix + "\": " + e.what());
     }
 
-    std::string src = "\\nextgroupplot[width = " + to_string(relWidth) + "\\tex"
-        "twidth, height = " + to_string(relHeight) + "\\textwidth, colormap nam"
-        "e = ";
+    std::string src = "\\nextgroupplot[width = " + to_string(_relWidth) + "\\te"
+        "xtwidth, height = " + to_string(_relHeight) + "\\textwidth, colormap n"
+        "ame = ";
     src += _bidirColormap ? "bidir" : "viridis";
     src += ", every axis plot/.append style = {ultra thick, line join = bevel, "
         "mark options = {line join = miter}}, view = {" + to_string(_viewAngles[
         0]) + "}{" + to_string(_viewAngles[1]) + "}, clip mode = individual, co"
         "lorbar style = {font = \\" + FontSize + ", y tick label style = {";
-    if(zPrecision >= 0)
+    if(_zPrecision >= 0)
     {
-        src += ", /pgf/number format/precision = " + to_string(zPrecision) +
+        src += ", /pgf/number format/precision = " + to_string(_zPrecision) +
             ", /pgf/number format/zerofill";
     }
-    if(zFormat)
+    if(_zFormat)
     {
         src += ", scaled y ticks = false";
     }
-    if(zFormat == Fixed)
+    if(_zFormat == Fixed)
     {
         src += ", /pgf/number format/fixed, /pgf/number format/fixed zerofill ="
             " true";
     }
-    else if(zFormat == Sci)
+    else if(_zFormat == Sci)
     {
         src += ", /pgf/number format/sci";
     }
@@ -747,29 +748,29 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         }
     }
 
-    if(xSpacing)
+    if(_xSpacing)
     {
         src += ", x coord trafo/.code = {\\pgfluamathparse{\\pgfmathresult/" +
-            to_string(xSpacing) +"}}, x coord inv trafo/.code = {\\pgfluamathpa"
-            "rse{\\pgfmathresult*" + to_string(xSpacing) + "}}";
+            to_string(_xSpacing) +"}}, x coord inv trafo/.code = {\\pgfluamathp"
+            "arse{\\pgfmathresult*" + to_string(_xSpacing) + "}}";
     }
-    else if(xOffset)
+    else if(_xOffset)
     {
         src += ", x coord trafo/.code = {\\pgfluamathparse{\\pgfmathresult - " +
-            to_string(xOffset) +"}}, x coord inv trafo/.code = {\\pgfluamathpa"
-            "rse{\\pgfmathresult + " + to_string(xOffset) + "}}";
+            to_string(_xOffset) +"}}, x coord inv trafo/.code = {\\pgfluamathpa"
+            "rse{\\pgfmathresult + " + to_string(_xOffset) + "}}";
     }
-    if(ySpacing)
+    if(_ySpacing)
     {
         src += ", y coord trafo/.code = {\\pgfluamathparse{\\pgfmathresult/" +
-            to_string(ySpacing) +"}}, y coord inv trafo/.code = {\\pgfluamathpa"
-            "res{\\pgfmathresult*" + to_string(ySpacing) + "}}";
+            to_string(_ySpacing) +"}}, y coord inv trafo/.code = {\\pgfluamathp"
+            "arse{\\pgfmathresult*" + to_string(_ySpacing) + "}}";
     }
-    if(zSpacing)
+    if(_zSpacing)
     {
         src += ", z coord trafo/.code = {\\pgfluamathparse{\\pgfmathresult/" +
-            to_string(zSpacing) +"}}, z coord inv trafo/.code = {\\pgfluamathpa"
-            "res{\\pgfmathresult*" + to_string(zSpacing) + "}}";
+            to_string(_zSpacing) +"}}, z coord inv trafo/.code = {\\pgfluamathp"
+            "arse{\\pgfmathresult*" + to_string(_zSpacing) + "}}";
     }
 
     if(_showColorbar)
@@ -779,9 +780,9 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
 
     double xMinData = std::numeric_limits<double>::max();
     double xMaxData = std::numeric_limits<double>::min();
-    if(xSqueeze)
+    if(_xSqueeze)
     {
-        for(const auto& n : data)
+        for(const auto& n : _data)
         {
             if(!n[0].empty())
             {
@@ -795,9 +796,9 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
 
     double yMinData = std::numeric_limits<double>::max();
     double yMaxData = std::numeric_limits<double>::min();
-    if(ySqueeze)
+    if(_ySqueeze)
     {
-        for(const auto& n : data)
+        for(const auto& n : _data)
         {
             if(!n[1].empty())
             {
@@ -813,7 +814,7 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     double xMaxPosData = 0.;
     if(_xLog > 0.)
     {
-        for(const auto& m : data)
+        for(const auto& m : _data)
         {
             for(auto n : m[0])
             {
@@ -830,7 +831,7 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     double yMaxPosData = 0.;
     if(_yLog > 0.)
     {
-        for(const auto& m : data)
+        for(const auto& m : _data)
         {
             for(auto n : m[1])
             {
@@ -847,7 +848,7 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     double zMaxPosData = 0.;
     if(_zLog > 0.)
     {
-        for(const auto& m : data)
+        for(const auto& m : _data)
         {
             for(auto n : m[2])
             {
@@ -860,34 +861,34 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         }
     }
 
-    if(xMinSet || xSqueeze)
+    if(_xMinSet || _xSqueeze)
     {
-        src += ", xmin = " + to_string(xMinSet ? xMin : xMinData);
+        src += ", xmin = " + to_string(_xMinSet ? _xMin : xMinData);
     }
     else if(xMaxPosData > 0.)
     {
         src += ", xmin = " + to_string(floor_log(xMinPosData, _xLog));
     }
-    if(xMaxSet || xSqueeze)
+    if(_xMaxSet || _xSqueeze)
     {
-        src += ", xmax = " + to_string(xMaxSet ? xMax : xMaxData);
+        src += ", xmax = " + to_string(_xMaxSet ? _xMax : xMaxData);
     }
     else if(xMaxPosData > 0.)
     {
         src += ", xmax = " + to_string(ceil_log(xMaxPosData, _xLog));
     }
 
-    if(yMinSet || ySqueeze)
+    if(_yMinSet || _ySqueeze)
     {
-        src += ", ymin = " + to_string(yMinSet ? yMin : yMinData);
+        src += ", ymin = " + to_string(_yMinSet ? _yMin : yMinData);
     }
     else if(yMaxPosData > 0.)
     {
         src += ", ymin = " + to_string(floor_log(yMinPosData, _yLog));
     }
-    if(yMaxSet || ySqueeze)
+    if(_yMaxSet || _ySqueeze)
     {
-        src += ", ymax = " + to_string(yMaxSet ? yMax : yMaxData);
+        src += ", ymax = " + to_string(_yMaxSet ? _yMax : yMaxData);
     }
     else if(yMaxPosData > 0.)
     {
@@ -895,13 +896,13 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     }
 
     // Z/meta max/min don't seem to affect contour placement in contour plots.
-    if(zMinSet)
+    if(_zMinSet)
     {
         if(_viewAngles[0] != 0. || _viewAngles[1] != 90.)
         {
-            src += ", zmin = " + to_string(zMin);
+            src += ", zmin = " + to_string(_zMin);
         }
-        src += ", point meta min = " + to_string(zMin);
+        src += ", point meta min = " + to_string(_zMin);
     }
     else if(zMaxPosData > 0.)
     {
@@ -911,13 +912,13 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         }
         src += ", point meta min = " + to_string(floor_log(zMinPosData, _zLog));
     }
-    if(zMaxSet)
+    if(_zMaxSet)
     {
         if(_viewAngles[0] != 0. || _viewAngles[1] != 90.)
         {
-            src += ", zmax = " + to_string(zMax);
+            src += ", zmax = " + to_string(_zMax);
         }
-        src += ", point meta max = " + to_string(zMax);
+        src += ", point meta max = " + to_string(_zMax);
     }
     else if(zMaxPosData > 0.)
     {
@@ -944,39 +945,40 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     {
         src += ", title = {\\" + TitleSize + " " + _title + "}";
     }
-    if(legendPos)
+    if(_legendPos)
     {
         src += ", legend style = {font = \\" + LegendFontSize;
-        if(legendPos == Northwest)
+        if(_legendPos == Northwest)
         {
             src += ", at = {(0, 1)}, anchor = north west";
         }
-        else if(legendPos == Southwest)
+        else if(_legendPos == Southwest)
         {
             src += ", at = {(0, 0)}, anchor = south west";
         }
-        else if(legendPos == Southeast)
+        else if(_legendPos == Southeast)
         {
             src += ", at = {(1, 0)}, anchor = south east";
         }
-        else if(legendPos == Northeast)
+        else if(_legendPos == Northeast)
         {
             src += ", at = {(1, 1)}, anchor = north east";
         }
         else
         {
             throw std::logic_error("Legend position " + std::to_string(
-                legendPos) + " not recognized.");
+                _legendPos) + " not recognized.");
         }
-        src += ", legend style = {row sep = -2pt}}";
+        src += ", legend style = {row sep = -2pt, column sep = -1pt, inner sep "
+            "= 0.5pt}}";
         src += ", legend image post style = {fill opacity = 1, draw opacity = 1"
             ", mark size = 2.}";
     }
-    if(axisEqual)
+    if(_axisEqual)
     {
         src += ", axis equal";
     }
-    else if(axisEqualImage)
+    else if(_axisEqualImage)
     {
         src += ", axis equal image";
     }
@@ -986,21 +988,21 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         src += ", xlabel near ticks, ylabel near ticks";
     }
     src += ", x tick label style = {font = \\" + FontSize;
-    if(xPrecision >= 0)
+    if(_xPrecision >= 0)
     {
-        src += ", /pgf/number format/precision = " + to_string(xPrecision) +
+        src += ", /pgf/number format/precision = " + to_string(_xPrecision) +
             ", /pgf/number format/zerofill";
     }
-    if(xFormat)
+    if(_xFormat)
     {
         src += ", scaled x ticks = false";
     }
-    if(xFormat == Fixed)
+    if(_xFormat == Fixed)
     {
         src += ", /pgf/number format/fixed, /pgf/number format/fixed zerofill ="
             " true";
     }
-    else if(xFormat == Sci)
+    else if(_xFormat == Sci)
     {
         src += ", /pgf/number format/sci";
     }
@@ -1009,40 +1011,40 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         src += ", rotate = 45, anchor = north east";
     }
     src += "}, y tick label style = {font = \\" + FontSize;
-    if(yPrecision >= 0)
+    if(_yPrecision >= 0)
     {
-        src += ", /pgf/number format/precision = " + to_string(yPrecision) +
+        src += ", /pgf/number format/precision = " + to_string(_yPrecision) +
             ", /pgf/number format/zerofill";
     }
-    if(yFormat)
+    if(_yFormat)
     {
         src += ", scaled y ticks = false";
     }
-    if(yFormat == Fixed)
+    if(_yFormat == Fixed)
     {
         src += ", /pgf/number format/fixed, /pgf/number format/fixed zerofill ="
             " true";
     }
-    else if(yFormat == Sci)
+    else if(_yFormat == Sci)
     {
         src += ", /pgf/number format/sci";
     }
     src += "}, z tick label style = {font = \\" + FontSize;
-    if(zPrecision >= 0)
+    if(_zPrecision >= 0)
     {
-        src += ", /pgf/number format/precision = " + to_string(zPrecision) +
+        src += ", /pgf/number format/precision = " + to_string(_zPrecision) +
             ", /pgf/number format/zerofill";
     }
-    if(zFormat)
+    if(_zFormat)
     {
         src += ", scaled z ticks = false";
     }
-    if(zFormat == Fixed)
+    if(_zFormat == Fixed)
     {
         src += ", /pgf/number format/fixed, /pgf/number format/fixed zerofill ="
             " true";
     }
-    else if(zFormat == Sci)
+    else if(_zFormat == Sci)
     {
         src += ", /pgf/number format/sci";
     }
@@ -1127,21 +1129,21 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
     }
     src += src8;
 
-    if(!_bgBands.empty() && (!yMinSet || !yMaxSet || _bgBands.size()%2))
+    if(!_bgBands.empty() && (!_yMinSet || !_yMaxSet || _bgBands.size()%2))
     {
         throw std::logic_error("BG BANDS NOT FULLY IMPLEMENTED");
     }
     for(std::size_t i = 0; i < _bgBands.size(); i += 2)
     {
         src += "\\fill[black, opacity = 0.1] (" + to_string(_bgBands[i]) + ", "
-            + to_string(yMin) + ") rectangle (" + to_string(_bgBands[i + 1]) +
-            ", " + to_string(yMax) + ");\n";
+            + to_string(_yMin) + ") rectangle (" + to_string(_bgBands[i + 1]) +
+            ", " + to_string(_yMax) + ");\n";
     }
 
-    for(std::size_t i = 0, sz = surfaceX.size(); i < sz; ++i)
+    for(std::size_t i = 0, sz = _surfaceX.size(); i < sz; ++i)
     {
-        const std::size_t numPoints = surfaceX[i].size();
-        if(surfaceY[i].size() != numPoints || surfaceZ[i].size() != numPoints)
+        const std::size_t numPoints = _surfaceX[i].size();
+        if(_surfaceY[i].size() != numPoints || _surfaceZ[i].size() != numPoints)
         {
             throw std::runtime_error("Number of points in x, y, and z must matc"
                 "h.");
@@ -1150,7 +1152,7 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         std::size_t numRows = 1;
         for(std::size_t j = 1; j < numPoints; ++j)
         {
-            if(surfaceX[i][j] == surfaceX[i][0])
+            if(_surfaceX[i][j] == _surfaceX[i][0])
             {
                 ++numRows;
             }
@@ -1160,10 +1162,10 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
             }
         }
 
-        if(numContours[i])
+        if(_numContours[i])
         {
             src += "\\addplot3[contour gnuplot = {labels = false, number = " +
-                std::to_string(numContours[i]);
+                std::to_string(_numContours[i]);
             if(!dir.empty())
             {
                 src += ", cmd = {cd '" + dir + "' && gnuplot \\\"\\script\\\"}";
@@ -1171,7 +1173,7 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
             src += "}, mesh/rows = " + std::to_string(numRows) + ", mesh/num po"
                 "ints = " + std::to_string(numPoints) + "] table {";
         }
-        else if(matrixSurf[i])
+        else if(_matrixSurf[i])
         {
             src += "\\addplot[matrix plot*, mesh/rows = " + std::to_string(
                 numRows) + ", mesh/ordering = y varies, point meta = explicit] "
@@ -1197,24 +1199,24 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         out << "x y z" << std::endl;
         for(std::size_t j = 0; j < numPoints; ++j)
         {
-            out << to_string(surfaceX[i][j]) << " " << to_string(surfaceY[i][j])
-                << " " << to_string(surfaceZ[i][j]) << std::endl;
+            out << to_string(_surfaceX[i][j]) << " " << to_string(_surfaceY[i][
+                j]) << " " << to_string(_surfaceZ[i][j]) << std::endl;
         }
     }
 
-    for(std::size_t i = 0; i < fillX.size(); ++i)
+    for(std::size_t i = 0; i < _fillX.size(); ++i)
     {
-        const std::size_t numPoints = fillX[i].size();
-        if(fillY[i].size() != numPoints)
+        const std::size_t numPoints = _fillX[i].size();
+        if(_fillY[i].size() != numPoints)
         {
             throw std::runtime_error("Number of points in x and y must match.");
         }
         src += "\\fill[";
-        if(fillColors[i][0] >= 0)
+        if(_fillColors[i][0] >= 0)
         {
-            src += "rgb color = {" + std::to_string(fillColors[i][0]) + ", " +
-                std::to_string(fillColors[i][1]) + ", " + std::to_string(
-                fillColors[i][2]) + "}";
+            src += "rgb color = {" + std::to_string(_fillColors[i][0]) + ", " +
+                std::to_string(_fillColors[i][1]) + ", " + std::to_string(
+                _fillColors[i][2]) + "}";
         }
         else
         {
@@ -1223,90 +1225,91 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
         src += "] ";
         for(std::size_t j = 0; j < numPoints; ++j)
         {
-            src += "(" + to_string(fillX[i][j]) + ", " + to_string(fillY[i][j])
-                + ")--";
+            src += "(" + to_string(_fillX[i][j]) + ", " + to_string(_fillY[i][
+                j]) + ")--";
         }
         src += "cycle;\n";
     }
 
-    for(std::size_t i = 0, sz = data.size(); i < sz; ++i)
+    for(std::size_t i = 0, sz = _data.size(); i < sz; ++i)
     {
-        const std::size_t numPoints = data[i][0].size();
-        const bool is3D = !data[i][2].empty();
-        const bool hasMeta = !data[i][3].empty();
-        if(data[i][1].size() != numPoints)
+        const std::size_t numPoints = _data[i][0].size();
+        const bool is3D = !_data[i][2].empty();
+        const bool hasMeta = !_data[i][3].empty();
+        if(_data[i][1].size() != numPoints)
         {
             throw std::runtime_error("Number of points in x and y must match.");
         }
-        if(is3D && data[i][2].size() != numPoints)
+        if(is3D && _data[i][2].size() != numPoints)
         {
             throw std::runtime_error("Number of points in x and z must match.");
         }
-        if(hasMeta && data[i][3].size() != numPoints)
+        if(hasMeta && _data[i][3].size() != numPoints)
         {
             throw std::runtime_error("Number of points in x and w must match.");
         }
 
-        const bool hasLines = lineStyles[i] != LineStyle::None;
+        const bool hasLines = _lineStyles[i] != LineStyle::None;
 
         src += is3D ? "\\addplot3+[" : "\\addplot+[";
-        if(lineStyles[i] == LineStyle::Dashed)
+        if(_lineStyles[i] == LineStyle::Dashed)
         {
             src += "densely dashed, ";
         }
-        else if(lineStyles[i] == LineStyle::Dotted)
+        else if(_lineStyles[i] == LineStyle::Dotted)
         {
             src += "densely dotted, ";
         }
-        else if(lineStyles[i] == LineStyle::None)
+        else if(_lineStyles[i] == LineStyle::None)
         {
             src += "only marks, ";
         }
-        if(markers[i].mark > 0)
+        if(_markers[i].mark > 0)
         {
-            src += "mark = " + convert_marker(markers[i].mark) + ", mark size ="
-                " " + to_string(3.*markers[i].size);
-            if(markers[i].spacing)
+            src += "mark = " + convert_marker(_markers[i].mark) + ", mark size "
+                "= " + to_string(3.*_markers[i].size);
+            if(_markers[i].spacing)
             {
-                src += ", mark repeat = " + std::to_string(markers[i].spacing);
+                src += ", mark repeat = " + std::to_string(_markers[i].spacing);
             }
         }
-        else if(markers[i].mark < 0 && MarkCycle(i).mark > 0)
+        else if(_markers[i].mark < 0 && MarkCycle(i).mark > 0)
         {
             src += "mark = " + convert_marker(MarkCycle(i).mark) + ", mark size"
-                " = " + to_string(3.*MarkCycle(i).size*markers[i].size);
-            if(markers[i].spacing)
+                " = " + to_string(3.*MarkCycle(i).size*_markers[i].size);
+            if(_markers[i].spacing)
             {
-                src += ", mark repeat = " + std::to_string(markers[i].spacing);
+                src += ", mark repeat = " + std::to_string(_markers[i].spacing);
             }
         }
         else
         {
             src += "mark = none";
         }
-        if(colors[i][0] >= 0)
+        if(_colors[i][0] >= 0)
         {
-            src += ", rgb color = {" + std::to_string(colors[i][0]) + ", " +
-                std::to_string(colors[i][1]) + ", " + std::to_string(colors[i][
-                2]) + "}";
+            src += ", rgb color = {" + std::to_string(_colors[i][0]) + ", " +
+                std::to_string(_colors[i][1]) + ", " + std::to_string(_colors[
+                i][2]) + "}";
         }
-        else if(colors[i][0] == Color::FromW[0])
+        else if(_colors[i][0] == Color::FromW[0])
         {
             if(hasLines)
             {
                 src += ", mesh, point meta = explicit, shader = interp";
             }
-            if(markers[i].mark)
+            if(_markers[i].mark)
             {
                 src += ", scatter, scatter src = explicit, scatter/use mapped c"
                     "olor = {draw = mapped color, fill = mapped color}";
             }
         }
-        src += ", fill opacity = " + std::to_string(opacities[i]) +
-            ", draw opacity = " + std::to_string(opacities[i]);
-        if(lineWidths[i] != 1.)
+        src += ", fill opacity = " + std::to_string(_opacities[i]) +
+            ", draw opacity = " + std::to_string(_opacities[i]);
+        if(_lineWidths[i] != 1.)
         {
-            src += ", line width = " + std::to_string(1.6*lineWidths[i]) + "pt";
+            src += ", line width = " + std::to_string(1.6*_lineWidths[i]) +
+                "pt";
         }
         const std::string dataFile = std::to_string(subplot) + "." + std::
             to_string(i) + ".data";
@@ -1323,16 +1326,16 @@ std::string pgfplotter::Axis::plotSrc(const std::string& path, int subplot)
             endl;
         for(std::size_t j = 0; j < numPoints; ++j)
         {
-            out << to_string(data[i][0][j]) << " " << to_string(data[i][1][j])
-                << (is3D ? " " + to_string(data[i][2][j]) : "") << (hasMeta ?
-                " " + to_string(data[i][3][j]) : "") << std::endl;
+            out << to_string(_data[i][0][j]) << " " << to_string(_data[i][1][j])
+                << (is3D ? " " + to_string(_data[i][2][j]) : "") << (hasMeta ?
+                " " + to_string(_data[i][3][j]) : "") << std::endl;
         }
     }
 
-    if(legendPos)
+    if(_legendPos)
     {
         src += "\\legend{";
-        for(const auto& n : names)
+        for(const auto& n : _names)
         {
             src += "{" + n + "}, ";
         }

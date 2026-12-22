@@ -125,58 +125,58 @@ namespace pgfplotter
         std::string _zLabel;
         std::string _groupLabel;
 
-        std::vector<std::array<std::vector<double>, 4>> data;
-        std::vector<std::vector<double>> surfaceX;
-        std::vector<std::vector<double>> surfaceY;
-        std::vector<std::vector<double>> surfaceZ;
-        std::vector<bool> matrixSurf;
-        std::vector<unsigned int> numContours;
-        std::vector<std::string> names;
-        std::vector<MarkStyle> markers;
-        std::vector<std::array<int, 3>> colors;
-        std::vector<LineStyle> lineStyles;
-        std::vector<double> lineWidths;
-        std::vector<double> opacities;
-        std::vector<std::vector<double>> fillX;
-        std::vector<std::vector<double>> fillY;
-        std::vector<std::array<int, 3>> fillColors;
+        std::vector<std::array<std::vector<double>, 4>> _data;
+        std::vector<std::vector<double>> _surfaceX;
+        std::vector<std::vector<double>> _surfaceY;
+        std::vector<std::vector<double>> _surfaceZ;
+        std::vector<bool> _matrixSurf;
+        std::vector<unsigned int> _numContours;
+        std::vector<std::string> _names;
+        std::vector<MarkStyle> _markers;
+        std::vector<std::array<int, 3>> _colors;
+        std::vector<LineStyle> _lineStyles;
+        std::vector<double> _lineWidths;
+        std::vector<double> _opacities;
+        std::vector<std::vector<double>> _fillX;
+        std::vector<std::vector<double>> _fillY;
+        std::vector<std::array<int, 3>> _fillColors;
 
         std::array<double, 2> _viewAngles = {0., 90.};
 
         double _opacity = 1.; // Should be per-surface (like `surfaceX`, etc.).
 
-        unsigned int legendPos = 0;
+        unsigned int _legendPos = 0;
 
-        bool xSqueeze = false;
-        bool ySqueeze = false;
+        bool _xSqueeze = false;
+        bool _ySqueeze = false;
 
-        bool xMinSet = false;
-        bool xMaxSet = false;
-        bool yMinSet = false;
-        bool yMaxSet = false;
-        bool zMinSet = false;
-        bool zMaxSet = false;
+        bool _xMinSet = false;
+        bool _xMaxSet = false;
+        bool _yMinSet = false;
+        bool _yMaxSet = false;
+        bool _zMinSet = false;
+        bool _zMaxSet = false;
 
-        double xMin;
-        double xMax;
-        double yMin;
-        double yMax;
-        double zMin;
-        double zMax;
+        double _xMin;
+        double _xMax;
+        double _yMin;
+        double _yMax;
+        double _zMin;
+        double _zMax;
 
-        bool axisEqual = false;
-        bool axisEqualImage = false;
+        bool _axisEqual = false;
+        bool _axisEqualImage = false;
 
-        double relWidth = 1.;
-        double relHeight = 1.;
+        double _relWidth = 1.;
+        double _relHeight = 1.;
 
-        int xPrecision = -1;
-        int yPrecision = -1;
-        int zPrecision = -1;
+        int _xPrecision = -1;
+        int _yPrecision = -1;
+        int _zPrecision = -1;
 
-        unsigned int xFormat = 0;
-        unsigned int yFormat = 0;
-        unsigned int zFormat = 0;
+        unsigned int _xFormat = 0;
+        unsigned int _yFormat = 0;
+        unsigned int _zFormat = 0;
 
         double _xLog = 0.;
         double _yLog = 0.;
@@ -184,11 +184,11 @@ namespace pgfplotter
 
         bool _showColorbar = false;
 
-        double xSpacing = 0.;
-        double ySpacing = 0.;
-        double zSpacing = 0.;
+        double _xSpacing = 0.;
+        double _ySpacing = 0.;
+        double _zSpacing = 0.;
 
-        double xOffset = 0.;
+        double _xOffset = 0.;
 
         bool _noSep = false;
 
