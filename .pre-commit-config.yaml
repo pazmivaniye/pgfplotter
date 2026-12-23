@@ -21,6 +21,6 @@ repos:
         name: test
         description: Run test program
         entry: make test
-        language: system
+        language: unsupported
         pass_filenames: false
         always_run: true
