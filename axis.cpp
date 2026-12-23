@@ -68,7 +68,8 @@ static const std::string CommonPreamble = 1 + R"===(
 \DeclareSIUnit\rev{rev}
 \DeclareSIUnit\tu{TU}
 \pgfplotsset{compat = 1.12, legend image code/.code = {\draw[mark repeat = 2,
-    mark phase = 2] plot coordinates {(0cm, 0cm) (0.2cm, 0cm) (0.4cm, 0cm)};}}
+    mark phase = 2] plot coordinates {(0cm, 0cm) (0.2cm, 0cm) (0.4cm, 0cm)};
+    \path (0cm, 0cm) (0.4cm, 0cm);}}
 \usetikzlibrary{pgfplots.groupplots}
 \NewDocumentCommand\trans{}{\mathsf{T}}
 \NewDocumentCommand\args{m}{\mathopen{}\left(\textstyle#1\right)}
